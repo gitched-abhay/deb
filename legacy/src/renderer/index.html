@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+    <title>VOID — System intelligence</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body data-page="overview" data-has-snapshot="false" data-samples="0">
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="VOID navigation"></aside>
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <p class="eyebrow" id="page-kicker">System monitor</p>
+            <h1 id="page-title">Overview</h1>
+            <p class="page-subtitle" id="page-subtitle">Starting VOID…</p>
+          </div>
+          <form id="global-search-form" class="global-search" role="search" autocomplete="off">
+            <span class="search-glyph" aria-hidden="true">⌕</span>
+            <input id="global-search" type="search" placeholder="Search processes — press Enter" aria-label="Search processes" spellcheck="false">
+            <kbd>Enter</kbd>
+          </form>
+          <div class="topbar-meta">
+            <span id="live-badge" class="live-badge" data-state="starting"><span class="live-dot"></span><span id="live-label">Starting</span></span>
+            <span id="topbar-time" class="topbar-time mono" title="Time of the latest live sample">--:--:--</span>
+          </div>
+        </header>
+        <div id="alert-bar" class="alert-bar" role="status" hidden></div>
+        <main id="page" class="page" aria-live="off"></main>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

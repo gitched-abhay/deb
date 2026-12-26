@@ -1,0 +1,23 @@
+{
+  "name": "void",
+  "version": "1.1.0",
+  "description": "VOID is a local-only Windows system monitor with live telemetry, process inspection, startup rollback, and history.",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build:agent": "node scripts/build-agent.mjs",
+    "prestart": "node scripts/build-agent.mjs",
+    "start": "electron .",
+    "pretest": "node scripts/build-agent.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "node scripts/build-agent.mjs && node --test --test-concurrency=1 \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

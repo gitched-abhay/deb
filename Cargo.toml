@@ -1,0 +1,45 @@
+[package]
+name = "void"
+version = "2.1.0"
+edition = "2021"
+description = "VOID - local Windows system monitor"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.40"
+windows = { version = "0.101", features = [
+  "Win32_Foundation",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+  "Win32_System_Performance",
+  "Win32_Security_WinTrust",
+  "Win32_Security_Cryptography",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Services",
+  "Win32_UI_Shell",
+  "Win32_NetworkManagement_Rras",
+  "Win32_Security",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Com",
+  "Win32_Graphics_Dxgi",
+] }
+winreg = "0.56"
+dirs = "6"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
